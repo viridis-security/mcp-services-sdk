@@ -24,16 +24,13 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      # Stdlib-only script; -I keeps the package dir (which has a types.py) off sys.path.
       - name: Lint every public surface against ib_claims.json
-        env:
-          PYTHONPATH: sdk/python
-        run: python -m viridis_mcp_client.claims_lint .
+        run: python -I sdk/python/viridis_mcp_client/claims_lint.py --registry sdk/python/viridis_mcp_client/ib_claims.json .
       - name: Lint must fail on the seeded bad fixture (with violations, not a crash)
-        env:
-          PYTHONPATH: sdk/python
         run: |
           set +e
-          out="$(python -m viridis_mcp_client.claims_lint sdk/python/tests/fixtures/claims_lint/bad_README.md)"
+          out="$(python -I sdk/python/viridis_mcp_client/claims_lint.py --registry sdk/python/viridis_mcp_client/ib_claims.json sdk/python/tests/fixtures/claims_lint/bad_README.md)"
           code=$?
           set -e
           echo "$out"
