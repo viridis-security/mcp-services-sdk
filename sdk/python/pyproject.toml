@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "viridis-mcp-client"
 version = "0.1.0"
-description = "Python SDK for Viridis MCP services. Aristotle-verified attribution-enforcement primitives for AI agents."
+description = "Python SDK for Viridis MCP services: attribution-enforcement primitives for AI agents, with capability budgets and a published claims registry."
 readme = "README.md"
 license = "Apache-2.0"
 authors = [
@@ -36,3 +36,9 @@ Issues = "https://github.com/viridis-security/mcp-services-sdk/issues"
 
 [tool.setuptools.packages.find]
 include = ["viridis_mcp_client*"]
+
+[tool.setuptools.package-data]
+viridis_mcp_client = ["ib_claims.json"]
+
+[project.scripts]
+viridis-claims-lint = "viridis_mcp_client.claims_lint:main"

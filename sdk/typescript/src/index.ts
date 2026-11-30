@@ -4,8 +4,8 @@
  * Open-source (Apache 2.0). Hosted endpoint at https://mcp.viridis-security.com.
  * Source: https://github.com/viridis-security/mcp-services
  *
- * Backing theorems (Aristotle-verified):
- *   T-IB-01..07, see https://github.com/viridis-security/corpus
+ * Theorem statuses (derived / conditional / stub / conjecture) are listed in
+ *   https://github.com/viridis-security/mcp-services-sdk/blob/main/sdk/python/viridis_mcp_client/ib_claims.json
  */
 
 export interface ViridisMCPConfig {

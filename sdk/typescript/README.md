@@ -51,4 +51,4 @@ if (result.recommendedAction === "reject") {
 
 Get an API key at https://mcp.viridis-security.com. Free tier: 1,000 calls/mo.
 
-This SDK is open source (Apache 2.0). The hosted MCP server it talks to is proprietary; backing theorems are formally verified — see https://github.com/viridis-security/corpus.
+This SDK is open source (Apache 2.0). The hosted MCP server it talks to is proprietary; theorem statuses (derived, conditional, stub, conjecture) are listed in the claims registry: https://github.com/viridis-security/mcp-services-sdk/blob/main/sdk/python/viridis_mcp_client/ib_claims.json.

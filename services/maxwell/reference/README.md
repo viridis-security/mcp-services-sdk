@@ -7,7 +7,7 @@ Apache-2.0. Maintained by [Viridis Security](https://github.com/viridis-security
 [![tests](https://img.shields.io/badge/tests-17%2F17-brightgreen)](#testing)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![spec](https://img.shields.io/badge/spec-T--IB--09-purple)](THEOREMS.md)
-[![Aristotle](https://img.shields.io/badge/Aristotle-verified-success)](THEOREMS.md#t-ib-09--adversarial-dissipation-theorem)
+[![T-IB-09: conditional model](https://img.shields.io/badge/T--IB--09-conditional_model-yellow)](THEOREMS.md#t-ib-09--adversarial-dissipation-theorem)
 
 ![Maxwell's Defense in action](docs/assets/maxwell-demo.gif)
 
@@ -17,9 +17,9 @@ Apache-2.0. Maintained by [Viridis Security](https://github.com/viridis-security
 
 The defender hashes a candidate solution **once** and counts leading zero bits. The attacker pays an expected **2^d** hashes to find a solution at difficulty `d`. Verification cost is constant; attack cost is exponential.
 
-That asymmetry is the operational expression of **T-IB-09 (Adversarial Dissipation Theorem)** in the Intelligence Bound corpus — Aristotle-verified 2026-05-10, 4/4 theorems mechanically proved under standard axioms. T-IB-09 establishes the formal claim: an attacker capturing N bits under amplification factor `M` dissipates at least `N · M · k_B · T · ln 2` joules, vs. the unprotected Landauer baseline of `N · k_B · T · ln 2`. The corollary (T-IB-09d, attack-irrationality threshold) defines when attack becomes thermodynamically irrational. The companion result T-IB-02 (Adversarial Landauer Inequality, formalization in progress) frames the same asymmetry against statistical detection. The formal statements live in [THEOREMS.md](THEOREMS.md).
+**T-IB-09 (Adversarial Dissipation Theorem) is a conditional research model.** Its four corollaries T-IB-09a–d are 4/4 Aristotle-verified as conditional arithmetic only: each assumes an amplified-cost hypothesis and derives a weaker inequality; the [Lean source](https://github.com/viridis-security/maxwells-defense/blob/main/docs/artifacts/t-ib-09/statement.lean) also declares one external axiom that these corollaries do not use. The library's own measurable claims are classical: verification is one SHA-256 evaluation, and a fresh solution takes an expected 2^d hash queries under a random-oracle model. Any joule figure (`N · M · k_B · T · ln 2`) rests on the Intelligence Bound conjecture and is not a physical floor. Statuses for every theorem id are listed in [`ib_claims.json`](https://github.com/viridis-security/mcp-services-sdk/blob/main/sdk/python/viridis_mcp_client/ib_claims.json). T-IB-02 (Adversarial Landauer Inequality) is a stub. Details in [THEOREMS.md](THEOREMS.md).
 
-The pitch in one sentence: **submission inboxes flooded with AI-generated reports? Put Maxwell's Defense at the gate; the spam now pays the energy bill, not your triagers.**
+The pitch in one sentence: **submission inboxes flooded with AI-generated reports? Put Maxwell's Defense at the gate; each submission now costs the sender an expected 2^d hashes, while you verify with one.**
 
 ## In thirty seconds
 
@@ -113,7 +113,7 @@ This repository ships the **reference primitive**: SHA-256 hashcash, the simples
 The **hosted Viridis Maxwell** service (`mcp.viridis-security.com/v1/maxwell/*`) extends this with three production-grade features:
 
 - **Argon2id-pow** instead of SHA-256 — memory-hard, ASIC-resistant. Defeats specialized hardware attackers who would otherwise neutralize SHA-256 PoW with off-the-shelf miners.
-- **Amplification levels** (`low`/`medium`/`high`/`extreme`) — adaptive M-factor mapped to per-action thermodynamic-irrationality thresholds (T-IB-09d).
+- **Amplification levels** (`low`/`medium`/`high`/`extreme`) — adaptive M-factor associated with the conditional threshold in T-IB-09d (not a measured energy or profitability bound).
 - **Dissipation-receipt binding** + decoy infrastructure — legitimate principals carry receipts that skip PoW; replay attempts face full difficulty + revocation.
 
 The hosted-tier integration is documented at [`services/maxwell/README.md`](https://github.com/viridis-security/mcp-services-sdk/blob/main/services/maxwell/README.md) in the parent SDK repository.
@@ -122,7 +122,7 @@ Free tier: 100K challenges/month, no card. Bundled with MCP-02 (Growth tier and 
 
 ## Status
 
-`0.1.0` — alpha. The primitive is small (~250 LOC of crypto in core), tested across two languages, with proven wire-format interop. We expect breaking changes in 0.x while we add the federated-difficulty oracle and signed-receipt flow. Pin to a specific version in production.
+`0.1.0` — alpha. The primitive is small (~250 LOC of crypto in core), tested across two languages, with cross-language wire-format interop tests. We expect breaking changes in 0.x while we add the federated-difficulty oracle and signed-receipt flow. Pin to a specific version in production.
 
 ## Testing
 

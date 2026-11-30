@@ -1,8 +1,8 @@
 # Viridis MCP Services
 
-**Aristotle-verified attribution-enforcement primitives for AI agents.** Production hosted at [mcp.viridis-security.com](https://mcp.viridis-security.com).
+**Attribution-enforcement primitives for AI agents, with every theorem status published in a [claims registry](sdk/python/viridis_mcp_client/ib_claims.json).** Production hosted at [mcp.viridis-security.com](https://mcp.viridis-security.com).
 
-[![pricing](https://img.shields.io/badge/pricing-free%20tier%20→%20%241%2C499%2Fmo-4ade80)](https://mcp.viridis-security.com/pricing) [![docs](https://img.shields.io/badge/docs-mcp.viridis--security.com%2Fdocs-7a8b7a)](https://mcp.viridis-security.com/docs) [![Aristotle verified](https://img.shields.io/badge/Aristotle-7%2F7%20theorems%20verified-4ade80)](https://github.com/viridis-security/corpus)
+[![pricing](https://img.shields.io/badge/pricing-free%20tier%20→%20%241%2C499%2Fmo-4ade80)](https://mcp.viridis-security.com/pricing) [![docs](https://img.shields.io/badge/docs-mcp.viridis--security.com%2Fdocs-7a8b7a)](https://mcp.viridis-security.com/docs) [![claims registry](https://img.shields.io/badge/claims-registry-7a8b7a)](sdk/python/viridis_mcp_client/ib_claims.json)
 
 > **SDK install status, October 6, 2026:** the source-declared packages `@viridis/mcp-client` (npm) and `viridis-mcp-client` (PyPI) returned package-metadata 404s. Use the [source-install instructions](#install-the-public-sdk-from-source). The local import checks need no API key; hosted use still requires separate authorization and a confirmed service contract. [Merged source-install PR #8](https://github.com/viridis-security/mcp-services-sdk/pull/8) records that contract/implementation hold. The hosted examples below are not acceptance evidence.
 
@@ -27,17 +27,17 @@ curl -X POST https://mcp.viridis-security.com/v1/canon/scan \
   -d '{"source":"const r = await fetch(req.body.url)"}'
 ```
 
-The detect call comes back with `verdict`, `probability`, `bitsAtRisk` (Adversarial Landauer bound from T-IB-02), `matchedPatterns` (VulnCanon entry IDs), `recommendedAction`, and a `billing` block showing your cost + remaining quota. The free tier is 1,000 detect calls + 10 canon scans per month — enough to ship a real product, not just kick the tires.
+The detect call comes back with `verdict`, `probability`, `bitsAtRisk` (Shannon upper bound in bits from the tool's capability budget, IB Lemma 1), `matchedPatterns` (VulnCanon entry IDs), `recommendedAction`, and a `billing` block showing your cost + remaining quota. The free tier is 1,000 detect calls + 10 canon scans per month — enough to ship a real product, not just kick the tires.
 
 **Pricing** [→ mcp.viridis-security.com/pricing](https://mcp.viridis-security.com/pricing) · **Sign up** [→ /signup](https://mcp.viridis-security.com/signup) · **SDK** [→ github.com/viridis-security/mcp-services-sdk](https://github.com/viridis-security/mcp-services-sdk)
 
 ---
 
-**Aristotle-verified attribution-enforcement primitives for AI agents.**
+**Attribution-enforcement primitives for AI agents.** Measured bounds use Shannon information and a random-oracle hash-search model. The Intelligence Bound is a conjecture; theorem statuses are listed in [`ib_claims.json`](sdk/python/viridis_mcp_client/ib_claims.json).
 
 This is the public, open-source SDK for the [Viridis MCP](https://mcp.viridis-security.com) services. The hosted service implementation is proprietary; this repo contains everything you need to integrate.
 
-> 🆕 **Reference implementation of MCP-10 Maxwell is now in this repo** — Apache-2.0, theorem-backed, runnable in <1 minute. Adaptive proof-of-work defense that makes AI-spam pay the energy bill instead of your triagers. See [`services/maxwell/reference/`](services/maxwell/reference/).
+> 🆕 **Reference implementation of MCP-10 Maxwell is now in this repo** — Apache-2.0, theorem-backed, runnable in <1 minute. Adaptive proof-of-work defense: each submission costs the sender an expected 2^d SHA-256 hashes, while you verify with one. See [`services/maxwell/reference/`](services/maxwell/reference/).
 >
 > ![Maxwell demo](services/maxwell/reference/docs/assets/maxwell-demo.gif)
 
@@ -73,11 +73,11 @@ if (r.recommendedAction === "reject") {
 
 | Service | Endpoint | Backed by |
 |---|---|---|
-| Injection Detector (MCP-02) | `POST /v1/injection/detect` | T-IB-02 + T-IB-06 + T-IB-01 |
-| Canon Scanner (MCP-03) | `POST /v1/canon/scan` | T-IB-05 |
-| Viridis Maxwell (MCP-10) | `POST /v1/maxwell/{challenge,verify,bind,decoy}` + [reference SDK](services/maxwell/reference/) | T-IB-09 + T-IB-02 |
+| Injection Detector (MCP-02) | `POST /v1/injection/detect` | IB Lemma 1 (derived) for `bitsAtRisk`; T-IB-02, T-IB-06, T-IB-01 (stubs) |
+| Canon Scanner (MCP-03) | `POST /v1/canon/scan` | T-IB-05 (status not in registry) |
+| Viridis Maxwell (MCP-10) | `POST /v1/maxwell/{challenge,verify,bind,decoy}` + [reference SDK](services/maxwell/reference/) | Random-oracle hash cost (classical model); T-IB-09 (conditional), T-IB-02 (stub) |
 
-Each backing theorem is formally verified in Lean 4 by [Aristotle (Harmonic)](https://harmonic.fun). See the [corpus paper](https://github.com/viridis-security/corpus) (forthcoming) for proofs.
+Statuses differ by theorem: IB Lemma 1 is derived; T-IB-09a–d are conditional arithmetic; T-IB-01, T-IB-02 and T-IB-06 are stubs; the Intelligence Bound itself is a conjecture. The [claims registry](sdk/python/viridis_mcp_client/ib_claims.json) is the source of record, and `claims-lint` fails the build if copy outruns it.
 
 ## Quick start
 
@@ -140,7 +140,7 @@ The SDK source under `sdk/` is the canonical implementation. Examples under `exa
 - **API docs:** <https://mcp.viridis-security.com/docs>
 - **Terms of Service:** <https://mcp.viridis-security.com/terms>
 - **Privacy Policy:** <https://mcp.viridis-security.com/privacy>
-- **Corpus paper:** <https://github.com/viridis-security/corpus> (forthcoming)
+- **Claims registry:** [`sdk/python/viridis_mcp_client/ib_claims.json`](sdk/python/viridis_mcp_client/ib_claims.json)
 - **Maintained by:** [Viridis LLC](https://viridis-security.com)
 
 ## Maintainers
@@ -151,4 +151,4 @@ For commercial inquiries (Enterprise tier, on-prem, cyber-insurance underwriting
 
 ---
 
-Co-authored with [Aristotle (Harmonic)](https://harmonic.fun) automated theorem prover.
+The T-IB-09 corollaries were checked with the [Aristotle (Harmonic)](https://harmonic.fun) automated theorem prover as conditional arithmetic; see the claims registry for every status.

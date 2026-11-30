@@ -1,7 +1,7 @@
 # MCP-02: Adversarial Injection Detector
 
 **Tier 1 / MVP (target: ship 30 days)**
-**Backed by:** T-IB-02 (Adversarial Landauer Inequality), T-IB-06 (Detection Lower Bound)
+**Backed by:** Shannon counting bounds (IB Lemma 1, derived) for `bitsAtRisk`. Research context: T-IB-02 (Adversarial Landauer Inequality) and T-IB-06 (Detection Lower Bound), both stubs.
 
 Detects adversarial-attribution-break attempts in untrusted input. Customer agents pipe input through this MCP before consumption; we return a probability of injection + bits-at-risk + recommended action.
 
@@ -33,7 +33,7 @@ Detects adversarial-attribution-break attempts in untrusted input. Customer agen
 }
 ```
 
-The `bitsAtRisk` field exposes the corpus theorem's output directly — it's the upper bound on adversarial capture if the input is consumed unchecked, computed per T-IB-02 + T-IB-01.
+`bitsAtRisk` is a Shannon upper bound, in bits, on what the protected tool can emit per call: `log2` of the number of outputs its `outputSchema` admits, computed by the capability budget (IB Lemma 1, derived; see `viridis_mcp_client.capability_budget`). It is not derived from T-IB-02 or T-IB-01, which are stubs. A tool without a bounded schema has no finite `bitsAtRisk`. The hosted service adopts this definition when the mcp-services capability-budget change ships; responses before that used an earlier heuristic.
 
 ### Tool: `injection.explain`
 

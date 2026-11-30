@@ -62,9 +62,9 @@ asyncio.run(main())
 
 ## Services covered
 
-- `v.injection.detect()` — MCP-02, T-IB-02 + T-IB-06 backed
-- `v.canon.scan()` — MCP-03, T-IB-05 backed *(coming next minor)*
-- `v.maxwell.challenge()` — MCP-10, T-IB-09 backed *(coming next minor)*
+- `v.injection.detect()` — MCP-02; `bitsAtRisk` is a Shannon bound (IB Lemma 1); T-IB-02, T-IB-06 are stubs
+- `v.canon.scan()` — MCP-03 (T-IB-05 research framing) *(coming next minor)*
+- `v.maxwell.challenge()` — MCP-10 (hash-search cost; T-IB-09 is conditional) *(coming next minor)*
 
 The hosted service implementation is proprietary; this SDK is the open-source interface.
 

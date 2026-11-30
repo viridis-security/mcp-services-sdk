@@ -19,7 +19,7 @@ Every recipe follows the same three-step shape:
 2. **Action recommendation** — `allow` / `sanitize` / `reject` / `escalate`
 3. **(Optional) Maxwell challenge** — when verdict is `suspicious`, return a proof-of-work challenge instead of immediately rejecting
 
-This pattern is formally compositional. See **T-IB-04 Composability Attribution Theorem** (Aristotle-verified): chain audits decompose link-by-link with linear cost in chain length.
+The intended research framing is **T-IB-04 Composability Attribution** (chain audits decomposing link-by-link at linear cost in chain length); its status is not recorded in the claims registry, so no verification is claimed here.
 
 ## Contributing
 
