@@ -61,6 +61,8 @@ def test_S8_seeded_bad_fixture_fails():
     assert (13, "joules-without-conjecture-label") in kinds
     assert (15, "banned-phrase") in kinds
     assert (17, "banned-phrase") in kinds
+    assert (19, "banned-phrase") in kinds   # dissipate energy
+    assert (21, "banned-phrase") in kinds   # energetically irrational
     assert main(["--registry", str(REGISTRY_DEFAULT), str(FIXTURES / "bad_README.md")]) == 1
 
 
