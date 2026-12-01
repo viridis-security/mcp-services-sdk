@@ -18,12 +18,16 @@ export interface InjectionDetectInput {
   context?: string;
   certainty?: "quick" | "standard" | "premium";
   agentId?: string;
+  /** JSON Schema of the protected tool's output; bounds bitsAtRisk in bits. */
+  outputSchema?: Record<string, unknown>;
 }
 
 export interface InjectionDetectResult {
   verdict: "clean" | "suspicious" | "attack";
   probability: number;
-  bitsAtRisk: number;
+  /** Shannon upper bound in bits (IB Lemma 1); null when unknown or unbounded. */
+  bitsAtRisk: number | null;
+  bitsAtRiskUnits?: "bits";
   operatingPoint: { alpha: number; beta: number };
   matchedPatterns: string[];
   recommendedAction: "allow" | "sanitize" | "reject" | "escalate";

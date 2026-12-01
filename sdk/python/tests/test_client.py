@@ -60,3 +60,24 @@ def test_error_class():
     err = ViridisMCPError("rate_limit_exceeded", 429, {"tier": "free"})
     assert err.status == 429
     assert err.body["tier"] == "free"
+
+
+def test_null_bits_at_risk_and_output_schema_passthrough(monkeypatch):
+    payload = {
+        "verdict": "attack", "probability": 0.9, "bitsAtRisk": None, "bitsAtRiskUnits": "bits",
+        "operatingPoint": {"alpha": 1e-3, "beta": 1e-3}, "recommendedAction": "reject",
+        "backedBy": ["IB-L1"],
+    }
+    assert InjectionDetectResult.from_response(payload).bits_at_risk is None
+    sent = {}
+    v = ViridisMCP(api_key="x")
+
+    def fake_request(method, path, body):
+        sent.update(body)
+        return {**payload, "bitsAtRisk": 3.0}
+
+    monkeypatch.setattr(v, "_request", fake_request)
+    schema = {"type": "boolean"}
+    r = v.injection.detect("text", output_schema=schema)
+    assert sent["outputSchema"] == schema and r.bits_at_risk == 3.0
+    v.close()
