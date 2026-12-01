@@ -1,6 +1,8 @@
 # Maxwell's Defense
 
-**Adaptive proof-of-work defense for AI agents.** Attackers dissipate energy; defenders verify in O(1).
+**Adaptive proof-of-work defense for AI agents.** Each solution costs the caller an expected 2^d SHA-256 hashes (random-oracle model); defenders verify with one.
+
+> **Snapshot (0.1.0).** This folder is a frozen copy kept for its invariant tests. The maintained package is [viridis-security/maxwells-defense](https://github.com/viridis-security/maxwells-defense) (0.2.0+), which adds request binding fixes, durable replay stores and bit-budget pricing (`BitBudgetDifficultyOracle`, `X-Viridis-Price`) in Python and JavaScript. Use that for new integrations.
 
 Apache-2.0. Maintained by [Viridis Security](https://github.com/viridis-security).
 
