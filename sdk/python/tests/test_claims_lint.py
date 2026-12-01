@@ -17,6 +17,7 @@ STATUSES = {c["id"]: c["status"] for c in claims.load_registry()["claims"]}
 
 # ------------------------------------------------------------ registry contract
 EXPECTED = {
+    "SHANNON-COUNT": "derived",
     "IB-L1": "derived",
     "IB-T1": "conditional",
     "IB-CONJ": "conjecture",
@@ -84,3 +85,15 @@ def test_S8_repository_copy_is_clean():
     """The build fails if any public surface in this repository overclaims."""
     v = lint_paths([str(REPO)], REGISTRY_DEFAULT)
     assert v == [], "\n".join(f"{p}:{n}: {k}: {d}" for p, n, k, d in v)
+
+
+def test_canon_refs_are_pinned_to_their_commit():
+    import re
+    for c in claims.load_registry()["claims"]:
+        if c["canon_commit"] is not None:
+            assert re.fullmatch(r"[0-9a-f]{40}", c["canon_commit"]), c["id"]
+            assert c["lean_ref"] and c["canon_commit"] in c["lean_ref"], c["id"]
+            assert c["lean_ref"].startswith("https://github.com/jdhart81/viridis-canon/blob/")
+    by = claims.claims_by_id()
+    assert by["IB-L1"]["canon_commit"] and "Current.lean#L386" in by["IB-L1"]["lean_ref"]
+    assert by["SHANNON-COUNT"]["status"] == "derived" and by["SHANNON-COUNT"]["lean_ref"] is None

@@ -25,7 +25,7 @@ export interface InjectionDetectInput {
 export interface InjectionDetectResult {
   verdict: "clean" | "suspicious" | "attack";
   probability: number;
-  /** Shannon upper bound in bits (IB Lemma 1); null when unknown or unbounded. */
+  /** Shannon counting bound in bits; null when unknown or unbounded. */
   bitsAtRisk: number | null;
   bitsAtRiskUnits?: "bits";
   operatingPoint: { alpha: number; beta: number };

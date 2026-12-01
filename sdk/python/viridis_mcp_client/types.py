@@ -20,7 +20,7 @@ class InjectionDetectInput:
 class InjectionDetectResult:
     verdict: Verdict
     probability: float
-    # Shannon upper bound in bits (IB Lemma 1); None when no outputSchema was
+    # Shannon counting bound in bits; None when no outputSchema was
     # supplied or it is unbounded.
     bits_at_risk: Optional[float]
     operating_point: Dict[str, float]
