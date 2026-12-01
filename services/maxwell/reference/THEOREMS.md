@@ -15,7 +15,7 @@ The corpus catalog and Lean 4 sources live at [github.com/viridis-security/vulnc
 | T-IB-09c `capture_cost_amplified` | `E_atk_capture ≥ N · M · kT · ln 2` | `E_atk_capture ≥ N · kT · ln 2` |
 | T-IB-09d `attack_irrational_threshold` | `M > V / (kT · ln 2)`, `kT > 0` | `M · kT · ln 2 > V` |
 
-**What is measured instead.** Maxwell's Defense prices access in expected SHA-256 hashes: `2^d` per solution under a random-oracle model (classical, not Lean), and information in bits via Shannon counting bounds (IB Lemma 1, derived). Reading `M · kT · ln 2` as joules relies on the Intelligence Bound conjecture and is not a physical floor; an economic reading additionally needs an energy-to-cost conversion the model does not supply.
+**What is measured instead.** Maxwell's Defense prices access in expected SHA-256 hashes: `2^d` per solution under a random-oracle model (classical, not Lean), and information in bits via Shannon counting bounds (derived). Reading `M · kT · ln 2` as joules relies on the Intelligence Bound conjecture and is not a physical floor; an economic reading additionally needs an energy-to-cost conversion the model does not supply.
 
 ## T-IB-02 — Adversarial Landauer Inequality (companion)
 

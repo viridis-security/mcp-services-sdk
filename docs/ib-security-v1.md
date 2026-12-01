@@ -4,7 +4,8 @@ Measured bounds use Shannon information and a random-oracle hash-search model. T
 
 | Quantity | Unit | Basis | Status |
 |---|---|---|---|
-| Information a tool can emit per call | bits | Shannon counting bound (IB Lemma 1) | derived |
+| Information a tool can emit per call | bits | Shannon counting bound (SHANNON-COUNT) | derived |
+| Information per minute at a declared call rate | bits | IB Lemma 1, data-processing bound İ ≤ ρ·B (IB-L1) | derived (Lean, viridis-canon) |
 | Cost of one accepted call | expected SHA-256 hashes, `2^d` | random-oracle model | classical model, not Lean |
 | Energy estimate (optional) | joules (Intelligence Bound conjecture) | Intelligence Bound conjecture | conjecture; never used for gating |
 

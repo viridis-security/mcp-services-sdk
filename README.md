@@ -27,7 +27,7 @@ curl -X POST https://mcp.viridis-security.com/v1/canon/scan \
   -d '{"source":"const r = await fetch(req.body.url)"}'
 ```
 
-The detect call comes back with `verdict`, `probability`, `bitsAtRisk` (Shannon upper bound in bits from the tool's capability budget, IB Lemma 1), `matchedPatterns` (VulnCanon entry IDs), `recommendedAction`, and a `billing` block showing your cost + remaining quota. The free tier is 1,000 detect calls + 10 canon scans per month — enough to ship a real product, not just kick the tires.
+The detect call comes back with `verdict`, `probability`, `bitsAtRisk` (Shannon counting bound in bits from the tool's capability budget), `matchedPatterns` (VulnCanon entry IDs), `recommendedAction`, and a `billing` block showing your cost + remaining quota. The free tier is 1,000 detect calls + 10 canon scans per month — enough to ship a real product, not just kick the tires.
 
 **Pricing** [→ mcp.viridis-security.com/pricing](https://mcp.viridis-security.com/pricing) · **Sign up** [→ /signup](https://mcp.viridis-security.com/signup) · **SDK** [→ github.com/viridis-security/mcp-services-sdk](https://github.com/viridis-security/mcp-services-sdk)
 
@@ -73,7 +73,7 @@ if (r.recommendedAction === "reject") {
 
 | Service | Endpoint | Backed by |
 |---|---|---|
-| Injection Detector (MCP-02) | `POST /v1/injection/detect` | IB Lemma 1 (derived) for `bitsAtRisk`; T-IB-02, T-IB-06, T-IB-01 (stubs) |
+| Injection Detector (MCP-02) | `POST /v1/injection/detect` | Shannon counting bound (derived) for `bitsAtRisk`; T-IB-02, T-IB-06, T-IB-01 (stubs) |
 | Canon Scanner (MCP-03) | `POST /v1/canon/scan` | T-IB-05 (status not in registry) |
 | Viridis Maxwell (MCP-10) | `POST /v1/maxwell/{challenge,verify,bind,decoy}` + [reference SDK](services/maxwell/reference/) | Random-oracle hash cost (classical model); T-IB-09 (conditional), T-IB-02 (stub) |
 
