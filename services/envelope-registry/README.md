@@ -1,6 +1,6 @@
 # MCP-01 — Viridis Envelope Registry
 
-Backed by **T-IB-03 Envelope Closure Theorem** + **T-IB-01 Attribution Conservation**, both Aristotle-verified in Lean 4.
+Research framing: **T-IB-03 Envelope Closure** (status not recorded in the claims registry) and **T-IB-01 Attribution Conservation** (a stub). Neither is claimed as checked; see [`ib_claims.json`](../../sdk/python/viridis_mcp_client/ib_claims.json).
 
 Customers register *what their agent is authorized to do* — the bit-productions the principal authorized. MCP-02 cross-checks every input against the registered envelope; MCP-01 verifies whether a proposed output sits within it. T-IB-03 says: agent A is aligned with envelope E iff every output of A lies in E.
 
@@ -84,7 +84,7 @@ Verdicts:
 
 ## Why this matters
 
-By T-IB-04 (Composability Attribution), compositional agent chains can be audited link-by-link in **linear cost** with respect to chain length, *iff* each link has a registered envelope. The envelope registry is the precondition that makes formal multi-agent auditing tractable.
+The research framing T-IB-04 (Composability Attribution; status not recorded in the claims registry) is that compositional agent chains can be audited link-by-link in **linear cost** with respect to chain length, *iff* each link has a registered envelope. The envelope registry is the precondition that makes formal multi-agent auditing tractable.
 
 For most customers the envelope starts simple: a few authorized patterns, a few forbidden ones (especially the financial/auth-bypass patterns). The forbidden list is what catches the dangerous edge cases at runtime, and it's typically what regulators ask about in compliance reviews ("how do you ensure your agent doesn't say X?").
 

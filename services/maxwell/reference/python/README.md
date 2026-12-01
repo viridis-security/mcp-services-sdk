@@ -1,8 +1,8 @@
 # maxwells-defense (Python)
 
-Adaptive proof-of-work defense for AI agents. Asymmetric thermodynamic cost: attackers dissipate energy in `O(2^d)` expected work; defenders verify in `O(1)`.
+Adaptive proof-of-work defense for AI agents. Attackers need an expected `2^d` SHA-256 queries per solution under a random-oracle model; defenders verify with one hash.
 
-Reference implementation of **T-IB-09 (Adversarial Dissipation Theorem)** from the Intelligence Bound corpus — Aristotle-verified 2026-05-10.
+Reference primitive for **T-IB-09 (Adversarial Dissipation Theorem)**, a conditional research model; see [THEOREMS.md](../THEOREMS.md).
 
 ## Install
 

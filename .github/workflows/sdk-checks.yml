@@ -56,7 +56,7 @@ jobs:
 
   python:
     name: Python SDK (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}  # ubuntu-latest (26.04) no longer ships Python 3.9
     strategy:
       fail-fast: false
       matrix:

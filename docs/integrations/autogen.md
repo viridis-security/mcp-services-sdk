@@ -52,11 +52,11 @@ agent.register_reply(
 )
 ```
 
-## Multi-agent compositional auditing (T-IB-04 verified)
+## Multi-agent compositional auditing
 
 When you have an agent chain like `UserAgent → CoordinatorAgent → ToolAgent`, register each agent's authorized output envelope via MCP-01 envelope registry (shipping shortly), and use MCP-04 composability auditor (Tier 2) to verify the chain is attribution-safe.
 
-For now: gate each inter-agent message with `viridis.injection.detect`. Per **T-IB-04 Composability Attribution Theorem** (formally verified in Lean 4 by Aristotle), this gives you a linear-in-chain-length audit cost.
+For now: gate each inter-agent message with `viridis.injection.detect`. This gives a per-message audit whose cost grows linearly with chain length (one detect call per hop). T-IB-04 (Composability Attribution) is the intended research framing; its status is not recorded in the claims registry, so no verification is claimed.
 
 ## Pricing
 

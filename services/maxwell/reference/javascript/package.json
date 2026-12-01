@@ -1,7 +1,7 @@
 {
   "name": "@viridis-security/maxwells-defense",
   "version": "0.1.0",
-  "description": "Adaptive proof-of-work defense for AI agents. Asymmetric thermodynamic cost: attackers dissipate, defenders verify in O(1). Reference implementation of T-IB-09 (Adversarial Dissipation Theorem) — Aristotle-verified.",
+  "description": "Adaptive proof-of-work defense for AI agents. Attackers search 2^d expected SHA-256 queries (random-oracle model); defenders verify in O(1). Reference primitive for T-IB-09, a conditional research model.",
   "type": "module",
   "main": "src/maxwell.mjs",
   "exports": {

@@ -1,0 +1,40 @@
+name: Claims lint
+
+# S8: fail the build when public copy pairs a theorem id with verified/proven
+# wording its registry status does not support, uses a banned phrase, or
+# mentions joules without the Intelligence Bound conjecture label.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  claims-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the actual source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      # Stdlib-only script; -I keeps the package dir (which has a types.py) off sys.path.
+      - name: Lint every public surface against ib_claims.json
+        run: python -I sdk/python/viridis_mcp_client/claims_lint.py --registry sdk/python/viridis_mcp_client/ib_claims.json .
+      - name: Lint must fail on the seeded bad fixture (with violations, not a crash)
+        run: |
+          set +e
+          out="$(python -I sdk/python/viridis_mcp_client/claims_lint.py --registry sdk/python/viridis_mcp_client/ib_claims.json sdk/python/tests/fixtures/claims_lint/bad_README.md)"
+          code=$?
+          set -e
+          echo "$out"
+          test "$code" -eq 1
+          echo "$out" | grep -q "unearned-verified"
+          echo "$out" | grep -q "banned-phrase"
+          echo "$out" | grep -q "joules-without-conjecture-label"

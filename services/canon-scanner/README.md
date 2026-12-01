@@ -2,7 +2,7 @@
 
 `POST /v1/canon/scan` — submit source code, get back matched canon entries with mitigation pointers and bits-at-risk per match.
 
-Backed by **T-IB-05** (Canon Compression Theorem): expected cost-per-finding for canon-known patterns decays exponentially as the canon grows. Verified by Aristotle (Harmonic).
+Research framing: **T-IB-05** (Canon Compression), which conjectures that expected cost-per-finding for canon-known patterns falls as the canon grows. Its status is not recorded in the claims registry; no verification is claimed.
 
 ## Request
 

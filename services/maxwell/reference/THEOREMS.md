@@ -6,29 +6,16 @@ The corpus catalog and Lean 4 sources live at [github.com/viridis-security/vulnc
 
 ## T-IB-09 — Adversarial Dissipation Theorem (primary backing)
 
-**Status:** ✅ Aristotle-verified 2026-05-10. Project `f6dd4bcd-b9f2-4818-940f-c6f52fd360c0`. 4/4 theorems mechanically proved under standard axioms.
+**Status: conditional.** T-IB-09a–d are conditional arithmetic over explicit hypotheses. The canonical [source](https://github.com/viridis-security/maxwells-defense/blob/main/docs/artifacts/t-ib-09/statement.lean) (sha256 `b3b1b735…ece365`) declares one external axiom, `asymmetric_defense_property`, which the corollaries do not use. A [historical checking report](https://github.com/viridis-security/maxwells-defense/blob/main/docs/artifacts/t-ib-09/ARISTOTLE_SUMMARY.md) exists for project `f6dd4bcd-b9f2-4818-940f-c6f52fd360c0`; it checks the arithmetic, not the physical premise. Status of record: [`ib_claims.json`](https://github.com/viridis-security/mcp-services-sdk/blob/main/sdk/python/viridis_mcp_client/ib_claims.json).
 
-**Informal statement.** An adversary capturing `N` bits of protected information under a Maxwell defense with amplification factor `M ≥ 1` dissipates at least
+| Corollary | Hypothesis (assumed) | Conclusion |
+|---|---|---|
+| T-IB-09a `attacker_per_request_bound` | `E_atk ≥ M · E_legit`, `M ≥ 1`, `E_legit > 0` | `E_atk ≥ E_legit` |
+| T-IB-09b `campaign_cost_asymmetric` | `E_atk_campaign ≥ n · M · E_legit` | `E_atk_campaign ≥ n · E_legit` |
+| T-IB-09c `capture_cost_amplified` | `E_atk_capture ≥ N · M · kT · ln 2` | `E_atk_capture ≥ N · kT · ln 2` |
+| T-IB-09d `attack_irrational_threshold` | `M > V / (kT · ln 2)`, `kT > 0` | `M · kT · ln 2 > V` |
 
-```
-E_attacker  ≥  N · M · k_B · T · ln 2     joules
-```
-
-against the unprotected Landauer baseline of `N · k_B · T · ln 2`. The defender's per-bit cost remains at the Landauer floor.
-
-**Why this matters operationally.** The amplification factor `M` is exactly the configurable knob Maxwell's Defense exposes (difficulty `d` in the SHA-256 reference; Argon2id memory/time parameters in the production hosted service). Setting `M = 2^d` for SHA-256 hashcash gives the literal asymmetry: attacker pays `2^d` expected hashes per protected bit, defender pays 1.
-
-**Corollary T-IB-09d (Attack-Irrationality Threshold).** An attack is energetically irrational when
-
-```
-M · k_B · T · ln 2  >  V_per_bit
-```
-
-where `V_per_bit` is the attacker's per-bit valuation of the protected resource. For a given `V`, the defender can choose `M` to make the attack provably unprofitable in expectation.
-
-This is the formal statement of the cocktail-napkin claim: *at sufficient PoW difficulty, the energy bill exceeds the attacker's expected payoff and the rational attacker walks away.*
-
-**Lean source:** [`lean-proofs-to-prove/T-IB-09-adversarial-dissipation.lean`](https://github.com/viridis-security/vulncanon/blob/main/lean-proofs-to-prove/T-IB-09-adversarial-dissipation.lean). Mechanized proof artifact at Aristotle project `f6dd4bcd-b9f2-4818-940f-c6f52fd360c0`.
+**What is measured instead.** Maxwell's Defense prices access in expected SHA-256 hashes: `2^d` per solution under a random-oracle model (classical, not Lean), and information in bits via Shannon counting bounds (IB Lemma 1, derived). Reading `M · kT · ln 2` as joules relies on the Intelligence Bound conjecture and is not a physical floor; an economic reading additionally needs an energy-to-cost conversion the model does not supply.
 
 ## T-IB-02 — Adversarial Landauer Inequality (companion)
 
@@ -54,7 +41,7 @@ At `α = 10⁻³`, defender pays ~10× per bit. At `α = 10⁻⁶`, ~20×.
 - The PoW lower bound is the standard Hashcash construction: SHA-256 is modeled as a random oracle for purposes of finding leading-zero-bit preimages. `2^d` expected work for `d` bits.
 - Verification cost is constant by inspection of `verify_solution` (one HMAC verify, one SHA-256, one 32-byte digit count).
 
-The corpus theorems are what make the *strategic* claim ("attack becomes thermodynamically irrational at the right `M`"); the standard cryptographic argument is what makes the *implementation* claim ("verification is O(1); attack is O(2^d)").
+The standard cryptographic argument supports the *implementation* claim ("verification is O(1); expected search is 2^d hashes"). The corpus model adds a conditional, research-stage *strategic* reading at a chosen `M`; it is not a measured or physical bound.
 
 ## Related theorems
 
