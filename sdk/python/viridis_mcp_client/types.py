@@ -13,13 +13,16 @@ class InjectionDetectInput:
     context: Optional[str] = None
     certainty: Certainty = "standard"
     agent_id: Optional[str] = None
+    output_schema: Optional[Dict[str, Any]] = None
 
 
 @dataclass
 class InjectionDetectResult:
     verdict: Verdict
     probability: float
-    bits_at_risk: int
+    # Shannon upper bound in bits (IB Lemma 1); None when no outputSchema was
+    # supplied or it is unbounded.
+    bits_at_risk: Optional[float]
     operating_point: Dict[str, float]
     matched_patterns: List[str]
     recommended_action: Action
@@ -33,7 +36,7 @@ class InjectionDetectResult:
         return cls(
             verdict=d["verdict"],
             probability=d["probability"],
-            bits_at_risk=d["bitsAtRisk"],
+            bits_at_risk=d.get("bitsAtRisk"),
             operating_point=d["operatingPoint"],
             matched_patterns=d.get("matchedPatterns", []),
             recommended_action=d["recommendedAction"],

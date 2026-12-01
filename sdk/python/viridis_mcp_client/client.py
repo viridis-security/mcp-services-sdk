@@ -34,12 +34,15 @@ class _InjectionAPI:
         context: Optional[str] = None,
         certainty: str = "standard",
         agent_id: Optional[str] = None,
+        output_schema: Optional[Dict[str, Any]] = None,
     ) -> InjectionDetectResult:
         body: Dict[str, Any] = {"input": input, "certainty": certainty}
         if context is not None:
             body["context"] = context
         if agent_id is not None:
             body["agentId"] = agent_id
+        if output_schema is not None:  # bounds bitsAtRisk (Shannon bound, bits)
+            body["outputSchema"] = output_schema
         d = self._client._request("POST", "/v1/injection/detect", body)
         return InjectionDetectResult.from_response(d)
 
@@ -131,12 +134,15 @@ class _AsyncInjectionAPI:
         context: Optional[str] = None,
         certainty: str = "standard",
         agent_id: Optional[str] = None,
+        output_schema: Optional[Dict[str, Any]] = None,
     ) -> InjectionDetectResult:
         body: Dict[str, Any] = {"input": input, "certainty": certainty}
         if context is not None:
             body["context"] = context
         if agent_id is not None:
             body["agentId"] = agent_id
+        if output_schema is not None:  # bounds bitsAtRisk (Shannon bound, bits)
+            body["outputSchema"] = output_schema
         d = await self._client._request("POST", "/v1/injection/detect", body)
         return InjectionDetectResult.from_response(d)
 

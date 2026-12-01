@@ -42,4 +42,8 @@ MCP has no standard per-tool rate field, so `declared_rate_per_min` is supplied 
 
 `build_receipt_v2(v1_payload, capability_budget_server=..., maxwell_price_schedule=..., sign=v1_signer)` adds, inside the signed payload: `receipt_version: 2`, `units: "bits"`, the server-level `capability_budget`, `maxwell_price_schedule`, `backed_by` (registry snapshot), `backed_by_registry_sha256`, and `claim_label`. `verify_receipt` checks v2 and routes anything else to the existing v1 verifier unchanged. `public_view` is the only projection the verify page and badge should render: server URL, date, result, receipt id, server-level bit budget and claim label.
 
-Assumed envelope: `{"payload": {...}, "signature": "..."}` with the signature over canonical JSON (sorted keys, compact separators). The hosted v1 format lives in mcp-services and must be confirmed there.
+`receipt.py` is a generic builder for `{"payload": ..., "signature": ...}` envelopes. The hosted Security Preflight (jdhart81/viridis-agent-fleet, `security-preflight-agent`) uses its own Ed25519 format: the `viridis-security-receipt-v1` receipt stays byte-for-byte unchanged (Agent Market verifies its exact field set), and a separately signed `receipt_v2` carries `receipt_version: 2`, the v1 receipt's SHA-256, units, the server-level budget, the Maxwell price schedule, `backed_by` and the claim label.
+
+## bitsAtRisk
+
+The injection detector's `bitsAtRisk` is the Shannon bound above, computed from an optional `outputSchema` of the protected tool. It is `null` when no schema is supplied or the schema is unbounded, and `0` when the input is below the detector's signal floor.
