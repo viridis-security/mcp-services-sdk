@@ -15,3 +15,7 @@ Each bit costs the attacker 3e-21 joules.
 The defender pays the physical minimum.
 
 Every proof is Landauer-verified.
+
+Attackers dissipate energy.
+
+Attacks become energetically irrational.
