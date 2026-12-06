@@ -2,7 +2,7 @@ name: Publish to MCP Registry
 on:
   push:
     branches: [main]
-    paths: ['server.json']
+    paths: ['server.json', 'registry/**/server.json']
   workflow_dispatch:
 jobs:
   publish:
@@ -16,5 +16,16 @@ jobs:
         run: curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
       - name: Login via GitHub OIDC
         run: ./mcp-publisher login github-oidc
-      - name: Publish
-        run: ./mcp-publisher publish
+      - name: Publish every manifest whose version is not yet in the registry
+        run: |
+          set -euo pipefail
+          for f in server.json registry/*/server.json; do
+            name=$(jq -r .name "$f"); version=$(jq -r .version "$f")
+            enc=$(jq -rn --arg n "$name" '$n|@uri')
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0/servers/${enc}/versions/${version}" >/dev/null 2>&1; then
+              echo "skip $name@$version (already published)"
+            else
+              echo "publish $name@$version from $f"
+              ./mcp-publisher publish "$f"
+            fi
+          done
