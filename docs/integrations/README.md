@@ -1,6 +1,6 @@
 # Integration recipes
 
-Drop-in patterns for the major agent frameworks. All examples use the open-source `@viridis/mcp-client` (TypeScript) or `viridis-mcp-client` (Python) SDK.
+Drop-in patterns for the major agent frameworks. All examples use the open-source `@viridisconservation/mcp-client` (TypeScript) or `viridis-mcp-client` (Python) SDK.
 
 | Framework | Recipe |
 |---|---|
