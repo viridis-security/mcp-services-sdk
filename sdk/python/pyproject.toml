@@ -9,7 +9,7 @@ description = "Python SDK for Viridis MCP services: attribution-enforcement prim
 readme = "README.md"
 license = "Apache-2.0"
 authors = [
-    {name = "Viridis LLC", email = "viridissecurity1@gmail.com"}
+    {name = "Viridis North LLC", email = "viridissecurity1@gmail.com"}
 ]
 keywords = ["viridis", "mcp", "ai-security", "injection-detection", "agent-security", "alignment", "attribution"]
 classifiers = [

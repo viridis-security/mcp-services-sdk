@@ -141,11 +141,11 @@ The SDK source under `sdk/` is the canonical implementation. Examples under `exa
 - **Terms of Service:** <https://mcp.viridis-security.com/terms>
 - **Privacy Policy:** <https://mcp.viridis-security.com/privacy>
 - **Claims registry:** [`sdk/python/viridis_mcp_client/ib_claims.json`](sdk/python/viridis_mcp_client/ib_claims.json)
-- **Maintained by:** [Viridis LLC](https://viridis-security.com)
+- **Maintained by:** [Viridis North LLC](https://viridis-security.com)
 
 ## Maintainers
 
-Maintained by Viridis LLC. Issues and PRs welcome. For security disclosures, see [SECURITY.md](SECURITY.md).
+Maintained by Viridis North LLC. Issues and PRs welcome. For security disclosures, see [SECURITY.md](SECURITY.md).
 
 For commercial inquiries (Enterprise tier, on-prem, cyber-insurance underwriting feed): viridissecurity1@gmail.com.
 
