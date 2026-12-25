@@ -68,6 +68,6 @@ Production endpoint: `https://mcp.viridis-security.com/v1/injection`
 - [ ] Rate limiter (Redis token bucket)
 - [ ] Billing hook (Stripe metered)
 - [ ] DO App Platform deployment
-- [ ] SDK published (`@viridis/mcp-client`)
+- [ ] SDK published (`@viridisconservation/mcp-client`)
 - [ ] Integration examples
 - [ ] First design partner onboarded

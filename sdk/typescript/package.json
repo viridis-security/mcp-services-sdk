@@ -1,5 +1,5 @@
 {
-  "name": "@viridis/mcp-client",
+  "name": "@viridisconservation/mcp-client",
   "version": "0.1.0",
   "description": "TypeScript SDK for Viridis MCP services. Open source. Hosted endpoint at https://mcp.viridis-security.com",
   "license": "Apache-2.0",

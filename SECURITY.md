@@ -8,7 +8,7 @@ If you find a vulnerability in the hosted service at `mcp.viridis-security.com` 
 
 ## Supported versions
 
-Only the most recent release of `@viridis/mcp-client` is supported. We recommend keeping your dependency current; the hosted API maintains backwards compatibility within major versions.
+Only the most recent release of `@viridisconservation/mcp-client` is supported. We recommend keeping your dependency current; the hosted API maintains backwards compatibility within major versions.
 
 ## Encryption
 

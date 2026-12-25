@@ -50,7 +50,7 @@ jobs:
           cd "$consumer_dir"
           npm init --yes >/dev/null
           npm install --ignore-scripts --no-audit --no-fund "./$package_name"
-          node --input-type=module -e 'import { ViridisMCP } from "@viridis/mcp-client"; if (typeof ViridisMCP !== "function") process.exit(1)'
+          node --input-type=module -e 'import { ViridisMCP } from "@viridisconservation/mcp-client"; if (typeof ViridisMCP !== "function") process.exit(1)'
       - name: Audit all dependencies in the exact development lock
         run: npm audit --audit-level=low
 

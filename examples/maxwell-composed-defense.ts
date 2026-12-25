@@ -3,7 +3,7 @@
  *
  * OPEN-SOURCE (Apache 2.0). Customers can read, copy, modify, redistribute.
  */
-import { ViridisMCP } from "@viridis/mcp-client";
+import { ViridisMCP } from "@viridisconservation/mcp-client";
 
 const viridis = new ViridisMCP({ apiKey: process.env.VIRIDIS_API_KEY! });
 

@@ -4,7 +4,7 @@
 
 [![pricing](https://img.shields.io/badge/pricing-free%20tier%20→%20%241%2C499%2Fmo-4ade80)](https://mcp.viridis-security.com/pricing) [![docs](https://img.shields.io/badge/docs-mcp.viridis--security.com%2Fdocs-7a8b7a)](https://mcp.viridis-security.com/docs) [![claims registry](https://img.shields.io/badge/claims-registry-7a8b7a)](sdk/python/viridis_mcp_client/ib_claims.json)
 
-> **SDK install status, October 6, 2026:** the source-declared packages `@viridis/mcp-client` (npm) and `viridis-mcp-client` (PyPI) returned package-metadata 404s. Use the [source-install instructions](#install-the-public-sdk-from-source). The local import checks need no API key; hosted use still requires separate authorization and a confirmed service contract. [Merged source-install PR #8](https://github.com/viridis-security/mcp-services-sdk/pull/8) records that contract/implementation hold. The hosted examples below are not acceptance evidence.
+> **SDK install status, December 25, 2026:** the source-declared packages `@viridisconservation/mcp-client` (npm) and `viridis-mcp-client` (PyPI) are not published. (The npm package was called `@viridis/mcp-client` in this source until December 25, 2026. Viridis does not own that npm scope, so do not install anything published under it.) Use the [source-install instructions](#install-the-public-sdk-from-source). The local import checks need no API key; hosted use still requires separate authorization and a confirmed service contract. [Merged source-install PR #8](https://github.com/viridis-security/mcp-services-sdk/pull/8) records that contract/implementation hold. The hosted examples below are not acceptance evidence.
 
 ## Try in 30 seconds
 
@@ -55,7 +55,7 @@ The standalone Maxwell reference is a separate package and scope. Its [repositor
 The following TypeScript example assumes you have installed the built SDK into your application using its local-directory instructions and have separately confirmed hosted access.
 
 ```typescript
-import { ViridisMCP } from "@viridis/mcp-client";
+import { ViridisMCP } from "@viridisconservation/mcp-client";
 
 const v = new ViridisMCP({ apiKey: process.env.VIRIDIS_API_KEY });
 
@@ -113,7 +113,7 @@ Full pricing: <https://mcp.viridis-security.com/#pricing>.
 
 ```
 sdk/
-├── typescript/    # @viridis/mcp-client source package (Apache-2.0)
+├── typescript/    # @viridisconservation/mcp-client source package (Apache-2.0)
 └── python/        # viridis-mcp-client source package (Apache-2.0)
 
 services/          # Per-service API documentation

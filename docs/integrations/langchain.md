@@ -66,7 +66,7 @@ viridis_tool = StructuredTool.from_function(
 
 ```typescript
 import { RunnableLambda, RunnableSequence } from "@langchain/core/runnables";
-import { ViridisMCP } from "@viridis/mcp-client";
+import { ViridisMCP } from "@viridisconservation/mcp-client";
 
 const viridis = new ViridisMCP({ apiKey: process.env.VIRIDIS_API_KEY! });
 
